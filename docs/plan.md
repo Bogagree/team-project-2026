@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-chore/lint
+feature/about
 ```
 
-ESLint и Prettier для TypeScript, скрипты `lint` и `format`. Спека: [tooling.md](./specs/tooling.md). Карточка: [#7](https://github.com/Bogagree/team-project-2026/issues/7). Коммит: `chore: add eslint and prettier`.
+Стартовый раздел «О нас» при загрузке и переходы между разделами. Спека: [ui.md](./specs/ui.md). Карточка: [#8](https://github.com/Bogagree/team-project-2026/issues/8). Коммит: `feat: add the about page`.
 
 ---
 
@@ -30,7 +30,7 @@ main
 ├── [done] docs/board-tasks        # Bogagree: карточки на доске
 ├── [done] feature/scaffold        # Bogagree: Vite vanilla-ts и Jest
 ├── [done] ci/checks               # Bogagree: GitHub Actions, build и test
-├── [ ] chore/lint                 # Bogagree: ESLint и Prettier
+├── [done] chore/lint              # Bogagree: ESLint и Prettier
 ├── [ ] feature/about              # Bogagree: стартовый раздел «О нас»
 ├── [ ] feature/catalog            # RostN: файл товаров и список
 ├── [ ] feature/filters            # RostN: поиск, категория, цена, сортировка
@@ -44,23 +44,23 @@ submission/bogagree                # Bogagree: PR сдачи, не мержит�
 submission/rostn                   # RostN: свой PR, агент его не открывает
 ```
 
-| Шаг | Кто | Спека | Что закрывает |
-| --- | --- | --- | --- |
-| `docs/planning` | Bogagree | [docs/README.md](./README.md) | знания в файлах, не в чате |
-| `docs/board-tasks` | Bogagree | [D-001](./decisions.md) | на задачах есть ответственный до старта кода |
-| `feature/scaffold` | Bogagree | [tooling.md](./specs/tooling.md) | запускаемое приложение и `npm test` |
-| `ci/checks` | Bogagree | [tooling.md](./specs/tooling.md) | проверки PR до ревью |
-| `chore/lint` | Bogagree | [tooling.md](./specs/tooling.md) | один стиль, не баллы |
-| `feature/about` | Bogagree | [ui.md](./specs/ui.md) | «О нас» при загрузке и переходы |
-| `feature/catalog` | RostN | [catalog.md](./specs/catalog.md) | список из файла проекта |
-| `feature/filters` | RostN | [catalog.md](./specs/catalog.md) | поиск, фильтры, сортировка, сброс |
-| `feature/add-to-cart` | RostN | [cart.md](./specs/cart.md) | товар попадает в корзину, повтор растит количество |
-| `feature/cart` | Bogagree | [cart.md](./specs/cart.md) | «−» / «+», удаление, промокод, итог из `calculateCart` |
-| `test/cart-total` | Bogagree | [cart.md](./specs/cart.md) | сценарии суммы до записи интервью |
-| `feature/about-contributions` | Bogagree | [ui.md](./specs/ui.md) | текст вклада совпадает с доской |
-| `ci/pages` | Bogagree | [tooling.md](./specs/tooling.md) | публичная ссылка |
-| `submission/bogagree` | Bogagree | [submit-checklist.md](./submit-checklist.md) | файл и PR сдачи Дмитрия |
-| `submission/rostn` | RostN | [submit-checklist.md](./submit-checklist.md) | сдача напарника, вне шагов агента |
+| Шаг                           | Кто      | Спека                                        | Что закрывает                                          |
+| ----------------------------- | -------- | -------------------------------------------- | ------------------------------------------------------ |
+| `docs/planning`               | Bogagree | [docs/README.md](./README.md)                | знания в файлах, не в чате                             |
+| `docs/board-tasks`            | Bogagree | [D-001](./decisions.md)                      | на задачах есть ответственный до старта кода           |
+| `feature/scaffold`            | Bogagree | [tooling.md](./specs/tooling.md)             | запускаемое приложение и `npm test`                    |
+| `ci/checks`                   | Bogagree | [tooling.md](./specs/tooling.md)             | проверки PR до ревью                                   |
+| `chore/lint`                  | Bogagree | [tooling.md](./specs/tooling.md)             | один стиль, не баллы                                   |
+| `feature/about`               | Bogagree | [ui.md](./specs/ui.md)                       | «О нас» при загрузке и переходы                        |
+| `feature/catalog`             | RostN    | [catalog.md](./specs/catalog.md)             | список из файла проекта                                |
+| `feature/filters`             | RostN    | [catalog.md](./specs/catalog.md)             | поиск, фильтры, сортировка, сброс                      |
+| `feature/add-to-cart`         | RostN    | [cart.md](./specs/cart.md)                   | товар попадает в корзину, повтор растит количество     |
+| `feature/cart`                | Bogagree | [cart.md](./specs/cart.md)                   | «−» / «+», удаление, промокод, итог из `calculateCart` |
+| `test/cart-total`             | Bogagree | [cart.md](./specs/cart.md)                   | сценарии суммы до записи интервью                      |
+| `feature/about-contributions` | Bogagree | [ui.md](./specs/ui.md)                       | текст вклада совпадает с доской                        |
+| `ci/pages`                    | Bogagree | [tooling.md](./specs/tooling.md)             | публичная ссылка                                       |
+| `submission/bogagree`         | Bogagree | [submit-checklist.md](./submit-checklist.md) | файл и PR сдачи Дмитрия                                |
+| `submission/rostn`            | RostN    | [submit-checklist.md](./submit-checklist.md) | сдача напарника, вне шагов агента                      |
 
 Сообщение коммита шага — в спеке этого шага. Общий вид: [conventions/git.md](./conventions/git.md).
 
