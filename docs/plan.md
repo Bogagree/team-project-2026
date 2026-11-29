@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-feature/scaffold
+ci/checks
 ```
 
-Каркас Vite `vanilla-ts` и Jest. Спека: [tooling.md](./specs/tooling.md). Карточка: [#5](https://github.com/Bogagree/team-project-2026/issues/5). Коммит: `feat: add vite typescript scaffold`. Пример counter из шаблона не класть.
+GitHub Actions: на push в `main` и на pull request — `npm ci`, `npm run build`, `npm test`. Node.js 22. Спека: [tooling.md](./specs/tooling.md). Карточка: [#6](https://github.com/Bogagree/team-project-2026/issues/6). Коммит: `ci: check install build and test`.
 
 ---
 
@@ -28,7 +28,7 @@ feature/scaffold
 main
 ├── [done] docs/planning           # Bogagree: эти docs
 ├── [done] docs/board-tasks        # Bogagree: карточки на доске
-├── [ ] feature/scaffold           # Bogagree: Vite vanilla-ts и Jest
+├── [done] feature/scaffold        # Bogagree: Vite vanilla-ts и Jest
 ├── [ ] ci/checks                  # Bogagree: GitHub Actions, build и test
 ├── [ ] chore/lint                 # Bogagree: ESLint и Prettier
 ├── [ ] feature/about              # Bogagree: стартовый раздел «О нас»
