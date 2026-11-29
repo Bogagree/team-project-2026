@@ -1,0 +1,49 @@
+# Tooling
+
+Решения: [D-002](../decisions.md), [D-009](../decisions.md).
+
+## Каркас — `feature/scaffold`
+
+Делает `Bogagree`.
+
+Появляется публично собираемое приложение Vite `vanilla-ts` и Vitest. `node_modules` и `dist` в git не попадают. `package-lock.json` попадает.
+
+Скрипт `test` на этом шаге: `vitest run --passWithNoTests`.
+
+В корневом `README.md` остаётся, что это простой онлайн-магазин к заданию, ссылка на README задания, ссылка на [docs](../README.md) и ссылка на [доску](https://github.com/users/Bogagree/projects/3).
+
+Проверка: `npm ci`, `npm run build` и `npm test` завершаются без ошибки. `npm run dev` открывает страницу Vite. В репозитории нет секретов.
+
+Коммит: `feat: add vite typescript scaffold`
+
+## CI — `ci/checks`
+
+Делает `Bogagree`.
+
+Файл `.github/workflows/ci.yml` запускается на `push` в `main` и на `pull_request`.
+
+Шаги: checkout, Node.js 22, cache npm, `npm ci`, `npm run build`, `npm test`.
+
+Проверка: проверка PR зелёная. Журнал показывает все три команды.
+
+Коммит: `ci: check install build and test`
+
+## Линт — `chore/lint`
+
+Делает `Bogagree`. Баллов за этот шаг нет.
+
+ESLint и Prettier для TypeScript. Скрипты `lint` и `format`. Конфиг не спорит сам с собой: Prettier не дублируется правилами ESLint.
+
+Проверка: `npm run lint` и `npm run format` завершаются без ошибки на файлах репозитория. `npm test` и `npm run build` по-прежнему проходят.
+
+Коммит: `chore: add eslint and prettier`
+
+## Деплой — `ci/pages`
+
+Делает `Bogagree` после мержа шагов каталога и корзины.
+
+В `vite.config.ts` поле `base` равно `/team-project-2026/`. Workflow публикации отдельный от `ci.yml`, по [руководству Vite для GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages). В настройках Pages источник — GitHub Actions.
+
+Проверка: после мержа в `main` workflow в Actions завершается успешно. `https://bogagree.github.io/team-project-2026/` открывается в инкогнито без входа. Видны «О нас», каталог, фильтры, добавление, количество, удаление, промокод и итог.
+
+Коммит: `ci: deploy the app to github pages`
