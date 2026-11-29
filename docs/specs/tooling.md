@@ -14,7 +14,9 @@
 
 В корневом `README.md` остаётся, что это простой онлайн-магазин к заданию, ссылка на README задания, ссылка на [docs](../README.md) и ссылка на [доску](https://github.com/users/Bogagree/projects/3).
 
-Проверка: `npm ci`, `npm run build` и `npm test` завершаются без ошибки. `npm run dev` открывает страницу Vite. В репозитории нет секретов.
+В `#app` до шага `feature/about` остаётся заголовок `Hello World! This is team shop project 2026`. Пустой `#app` не коммитить: после `npm run dev` на странице виден этот заголовок. Шаг «О нас» заменяет содержимое `#app`.
+
+Проверка: `npm ci`, `npm run build` и `npm test` завершаются без ошибки. `npm run dev` открывает страницу Vite с этим заголовком. В репозитории нет секретов.
 
 Коммит: `feat: add vite typescript scaffold`
 
