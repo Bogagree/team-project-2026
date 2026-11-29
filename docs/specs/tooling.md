@@ -38,6 +38,8 @@
 
 ESLint и Prettier для TypeScript. Скрипты `lint` и `format`. Конфиг не спорит сам с собой: Prettier не дублируется правилами ESLint. `eslint-config-prettier` стоит последним в конфиге ESLint.
 
+Пустые строки между операторами задаёт ESLint, правило `padding-line-between-statements`: перед `return`, перед блоком `if` / `for` и после него. Два блока подряд пустую строку не требуют. Prettier эти строки не трогает. Подробности: [code.md](../conventions/code.md).
+
 Пакет `typescript` — алиас `@typescript/typescript6`. Сборку `tsc` даёт `@typescript/native` с TypeScript 7.
 
 Проверка: `npm run lint` и `npm run format` завершаются без ошибки на файлах репозитория. `npm test` и `npm run build` по-прежнему проходят.

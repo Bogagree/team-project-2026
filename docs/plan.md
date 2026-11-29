@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-feature/about
+feature/catalog
 ```
 
-Стартовый раздел «О нас» при загрузке и переходы между разделами. Спека: [ui.md](./specs/ui.md). Карточка: [#8](https://github.com/Bogagree/team-project-2026/issues/8). Коммит: `feat: add the about page`.
+Файл товаров и список. Спека: [catalog.md](./specs/catalog.md). Карточка: [#9](https://github.com/Bogagree/team-project-2026/issues/9). Этот шаг делает RostN. Коммит: `feat: add the product catalog`.
 
 ---
 
@@ -31,7 +31,7 @@ main
 ├── [done] feature/scaffold        # Bogagree: Vite vanilla-ts и Jest
 ├── [done] ci/checks               # Bogagree: GitHub Actions, build и test
 ├── [done] chore/lint              # Bogagree: ESLint и Prettier
-├── [ ] feature/about              # Bogagree: стартовый раздел «О нас»
+├── [done] feature/about           # Bogagree: стартовый раздел «О нас»
 ├── [ ] feature/catalog            # RostN: файл товаров и список
 ├── [ ] feature/filters            # RostN: поиск, категория, цена, сортировка
 ├── [ ] feature/add-to-cart        # RostN: «В корзину» и рост количества
