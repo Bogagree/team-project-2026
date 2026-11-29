@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-docs/board-tasks
+feature/scaffold
 ```
 
-PR `planning` содержит эти документы. После его мержа завести на [доске](https://github.com/users/Bogagree/projects/3/views/1) карточки шагов `feature/scaffold` … `ci/pages` с ответственными из таблицы ниже. Код приложения в том шаге не писать.
+Каркас Vite `vanilla-ts` и Jest. Спека: [tooling.md](./specs/tooling.md). Карточка: [#5](https://github.com/Bogagree/team-project-2026/issues/5). Коммит: `feat: add vite typescript scaffold`. Пример counter из шаблона не класть.
 
 ---
 
@@ -26,8 +26,8 @@ PR `planning` содержит эти документы. После его ме
 
 ```text
 main
-├── [ ] docs/planning              # Bogagree: эти docs
-├── [ ] docs/board-tasks           # Bogagree: карточки на доске
+├── [done] docs/planning           # Bogagree: эти docs
+├── [done] docs/board-tasks        # Bogagree: карточки на доске
 ├── [ ] feature/scaffold           # Bogagree: Vite vanilla-ts и Jest
 ├── [ ] ci/checks                  # Bogagree: GitHub Actions, build и test
 ├── [ ] chore/lint                 # Bogagree: ESLint и Prettier

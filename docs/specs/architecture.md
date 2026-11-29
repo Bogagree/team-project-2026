@@ -16,7 +16,6 @@ jest.config.js
 src/
   main.ts              → сборка разделов и события
   style.css
-  vite-env.d.ts
   products.ts          → массив товаров, без DOM
   catalog.ts           → filterProducts
   catalog.test.ts      → по желанию шага feature/filters
@@ -24,7 +23,7 @@ src/
   cart.test.ts         → обязательный набор шага test/cart-total
 ```
 
-`index.html` содержит каркас документа и `script` модуля. Текст разделов создаёт `main.ts`. Точный набор файлов шаблона Vite можно дополнить тем, что создаст `npm create vite@latest`. Пример `counter` из шаблона в репозиторий не входит.
+`index.html` содержит каркас документа и `script` модуля. Текст разделов создаёт `main.ts`. Типы клиента Vite (`import.meta.env`, импорт CSS) подключает `tsconfig.json`, поле `types`: `["vite/client"]`. Отдельный `src/vite-env.d.ts` не нужен: текущий шаблон `vanilla-ts` его не создаёт. Точный набор файлов шаблона Vite можно дополнить тем, что создаст `npm create vite@latest`. Пример `counter` из шаблона в репозиторий не входит.
 
 ## Правила модулей
 
