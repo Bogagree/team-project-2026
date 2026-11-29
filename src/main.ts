@@ -1,5 +1,6 @@
 import "./style.css";
 
+import { PRODUCTS, type Product } from "./products";
 import type { Section, SectionId, TeamMember } from "./types";
 
 const TEAM: TeamMember[] = [
@@ -39,10 +40,14 @@ function createElement(
   return node;
 }
 
+function formatPrice(price: number): string {
+  return `${price.toLocaleString("ru-RU")} ₽`;
+}
+
 function createMemberItem(member: TeamMember): HTMLElement {
   const item = createElement("li", "team__item");
   const link = createElement("a", "team__link", member.github);
-  link.setAttribute("href", `https://github.com/${member.github}`);
+  link.setAttribute("href", `https://github.com{member.github}`);
   item.append(`${member.name}, GitHub `, link, ` — ${member.contribution}`);
 
   return item;
@@ -70,9 +75,43 @@ function createAboutSection(): HTMLElement {
   return section;
 }
 
+function createProductCard(product: Product): HTMLElement {
+  const card = createElement("article", "product-card");
+  const button = createElement("button", "product-card__button", "В корзину");
+  button.setAttribute("type", "button");
+
+  card.append(
+    createElement("h2", "product-card__title", product.name),
+    createElement("p", "product-card__category", product.category),
+    createElement("p", "product-card__description", product.description),
+    createElement("p", "product-card__price", formatPrice(product.price)),
+    button,
+  );
+
+  return card;
+}
+
+function createCatalogSection(): HTMLElement {
+  const section = createElement("section", "section");
+  section.id = "catalog";
+  const list = createElement("div", "catalog__list");
+
+  for (const product of PRODUCTS) {
+    list.append(createProductCard(product));
+  }
+
+  section.append(createElement("h1", "section__title", "Каталог"), list);
+
+  return section;
+}
+
 function createSection(id: SectionId, title: string): HTMLElement {
   if (id === "about") {
     return createAboutSection();
+  }
+
+  if (id === "catalog") {
+    return createCatalogSection();
   }
 
   const section = createElement("section", "section");
