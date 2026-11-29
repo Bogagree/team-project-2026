@@ -14,6 +14,7 @@
 index.html
 jest.config.js
 src/
+  types.ts             → типы экрана: SectionId, TeamMember, Section
   main.ts              → сборка разделов и события
   style.css
   products.ts          → массив товаров, без DOM
@@ -27,7 +28,7 @@ src/
 
 ## Правила модулей
 
-- `products.ts`, `catalog.ts` и `cart.ts` не импортируют `main.ts` и не читают `document`, `window`, `localStorage`.
+- `types.ts`, `products.ts`, `catalog.ts` и `cart.ts` не импортируют `main.ts` и не читают `document`, `window`, `localStorage`.
 - `filterProducts` не меняет исходный массив. `calculateCart` не меняет строки корзины.
 - `main.ts` рисует экран и вызывает эти функции. Сумму на экране не дублировать вторым сложением.
 - Элементы — через `document.createElement`. Текст — через `textContent`. HTML-строку в разметку не подставлять.

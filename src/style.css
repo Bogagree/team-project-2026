@@ -1,3 +1,62 @@
 body {
   margin: 0;
+  font-family: system-ui, sans-serif;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: #f6f6f4;
+}
+
+#app {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.menu {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.menu__button {
+  font: inherit;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #c8c8c4;
+  border-radius: 0.25rem;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+}
+
+.menu__button:focus-visible {
+  outline: 2px solid #1a1a1a;
+  outline-offset: 2px;
+}
+
+.menu__button--active {
+  background: #1a1a1a;
+  border-color: #1a1a1a;
+  color: #fff;
+}
+
+.section__title {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+}
+
+.section__text {
+  margin: 0 0 1rem;
+}
+
+.team {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.team__item + .team__item {
+  margin-top: 0.5rem;
+}
+
+.team__link {
+  color: inherit;
 }

@@ -12,6 +12,15 @@ export default defineConfig(
   {
     files: ["**/*.{js,ts}"],
     extends: [js.configs.recommended, tseslint.configs.recommended],
+    rules: {
+      "padding-line-between-statements": [
+        "error",
+        { blankLine: "always", prev: "*", next: "return" },
+        { blankLine: "always", prev: "*", next: ["block-like", "function"] },
+        { blankLine: "always", prev: ["block-like", "function"], next: "*" },
+        { blankLine: "any", prev: "block-like", next: "block-like" },
+      ],
+    },
   },
   eslintConfigPrettier,
 );
