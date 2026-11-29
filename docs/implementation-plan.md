@@ -4,20 +4,20 @@
 
 ## SDD (читать сначала)
 
-| Артефакт | Путь |
-| --- | --- |
-| Как ведём проект | [docs/README.md](./README.md) |
+| Артефакт         | Путь                           |
+| ---------------- | ------------------------------ |
+| Как ведём проект | [docs/README.md](./README.md)  |
 | Закрытые решения | [decisions.md](./decisions.md) |
-| Спеки | [specs/](./specs/) |
-| Конвенции | [conventions/](./conventions/) |
+| Спеки            | [specs/](./specs/)             |
+| Конвенции        | [conventions/](./conventions/) |
 
 Курс (баллы, сдача): ссылки в [docs/README.md](./README.md).
 
 ## План
 
-| План шагов | Спека | Ветка приложения |
-| --- | --- | --- |
-| [plan.md](./plan.md) | [specs/overview.md](./specs/overview.md) | `main` |
+| План шагов           | Спека                                    | Ветка приложения |
+| -------------------- | ---------------------------------------- | ---------------- |
+| [plan.md](./plan.md) | [specs/overview.md](./specs/overview.md) | `main`           |
 
 Документация этого набора живёт в ветке `planning`, пока PR не смержен в `main`.
 

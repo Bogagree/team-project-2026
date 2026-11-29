@@ -4,15 +4,15 @@
 
 ## Карта
 
-| Файл / папка | Назначение |
-| --- | --- |
-| [decisions.md](./decisions.md) | Закрытые решения (`Accepted`) |
-| [specs/](./specs/) | Спеки продукта и шагов |
-| [conventions/](./conventions/) | Код, git, PR |
-| [implementation-plan.md](./implementation-plan.md) | Общий порядок работ |
-| [plan.md](./plan.md) | Чеклист шагов |
-| [qa/](./qa/) | Отчёты проверки шагов с интерфейсом |
-| [submit-checklist.md](./submit-checklist.md) | Сдача cross-check Дмитрия |
+| Файл / папка                                       | Назначение                          |
+| -------------------------------------------------- | ----------------------------------- |
+| [decisions.md](./decisions.md)                     | Закрытые решения (`Accepted`)       |
+| [specs/](./specs/)                                 | Спеки продукта и шагов              |
+| [conventions/](./conventions/)                     | Код, git, PR                        |
+| [implementation-plan.md](./implementation-plan.md) | Общий порядок работ                 |
+| [plan.md](./plan.md)                               | Чеклист шагов                       |
+| [qa/](./qa/)                                       | Отчёты проверки шагов с интерфейсом |
+| [submit-checklist.md](./submit-checklist.md)       | Сдача cross-check Дмитрия           |
 
 ## Как работать
 
