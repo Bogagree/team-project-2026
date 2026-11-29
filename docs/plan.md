@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-feature/catalog
+feature/filters
 ```
 
-Файл товаров и список. Спека: [catalog.md](./specs/catalog.md). Карточка: [#9](https://github.com/Bogagree/team-project-2026/issues/9). Этот шаг делает RostN. Коммит: `feat: add the product catalog`.
+Поиск, категория, цена, сортировка и сброс. Спека: [catalog.md](./specs/catalog.md). Этот шаг делает RostN. Коммит: `feat: filter and sort the catalog`.
 
 ---
 
@@ -32,7 +32,7 @@ main
 ├── [done] ci/checks               # Bogagree: GitHub Actions, build и test
 ├── [done] chore/lint              # Bogagree: ESLint и Prettier
 ├── [done] feature/about           # Bogagree: стартовый раздел «О нас»
-├── [ ] feature/catalog            # RostN: файл товаров и список
+├── [done] feature/catalog         # RostN: файл товаров и список
 ├── [ ] feature/filters            # RostN: поиск, категория, цена, сортировка
 ├── [ ] feature/add-to-cart        # RostN: «В корзину» и рост количества
 ├── [ ] feature/cart               # Bogagree: количество, удаление, промокод, сумма
