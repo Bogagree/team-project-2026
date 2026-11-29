@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-feature/add-to-cart
+feature/cart
 ```
 
-Добавление товара в корзину и рост количества. Спека: [cart.md](./specs/cart.md). Этот шаг делает RostN. Коммит: `feat: add products to the cart`.
+Количество, удаление, промокод и итог в корзине. Спека: [cart.md](./specs/cart.md). Этот шаг делает Bogagree. Коммит: `feat: add cart quantity removal and total`.
 
 ---
 
@@ -34,7 +34,7 @@ main
 ├── [done] feature/about           # Bogagree: стартовый раздел «О нас»
 ├── [done] feature/catalog         # RostN: файл товаров и список
 ├── [done] feature/filters         # RostN: поиск, категория, цена, сортировка
-├── [ ] feature/add-to-cart        # RostN: «В корзину» и рост количества
+├── [done] feature/add-to-cart     # RostN: «В корзину» и рост количества
 ├── [ ] feature/cart               # Bogagree: количество, удаление, промокод, сумма
 ├── [ ] test/cart-total            # Bogagree: коммит тестов calculateCart
 ├── [ ] feature/about-contributions # Bogagree: вклад по уже смерженным задачам

@@ -1,5 +1,6 @@
 import "./style.css";
 
+import { addToCart, countCartItems, type CartLine } from "./cart";
 import { filterProducts, type CatalogQuery, type SortOrder } from "./catalog";
 import { PRODUCTS, type Product } from "./products";
 import type { Section, SectionId, TeamMember } from "./types";
@@ -94,10 +95,30 @@ function createAboutSection(): HTMLElement {
   return section;
 }
 
-function createProductCard(product: Product): HTMLElement {
+function createProductCard(
+  product: Product,
+  onAddToCart: (product: Product) => void,
+): HTMLElement {
   const card = createElement("article", "product-card");
   const button = createElement("button", "product-card__button", "В корзину");
   button.type = "button";
+
+  let feedbackTimer: number | undefined;
+
+  button.addEventListener("click", () => {
+    onAddToCart(product);
+    button.textContent = "Добавлено ✓";
+    button.classList.add("product-card__button--added");
+
+    if (feedbackTimer !== undefined) {
+      window.clearTimeout(feedbackTimer);
+    }
+
+    feedbackTimer = window.setTimeout(() => {
+      button.textContent = "В корзину";
+      button.classList.remove("product-card__button--added");
+    }, 900);
+  });
 
   card.append(
     createElement("h2", "product-card__title", product.name),
@@ -109,6 +130,7 @@ function createProductCard(product: Product): HTMLElement {
 
   return card;
 }
+
 
 function createField(
   labelText: string,
@@ -123,7 +145,9 @@ function createField(
   return label;
 }
 
-function createCatalogSection(): HTMLElement {
+function createCatalogSection(
+  onAddToCart: (product: Product) => void,
+): HTMLElement {
   const section = createElement("section", "section");
   section.id = "catalog";
 
@@ -215,7 +239,9 @@ function createCatalogSection(): HTMLElement {
       return;
     }
 
-    list.replaceChildren(...items.map(createProductCard));
+    list.replaceChildren(
+      ...items.map((product) => createProductCard(product, onAddToCart)),
+    );
   }
 
   searchInput.addEventListener("input", renderProducts);
@@ -240,20 +266,59 @@ function createCatalogSection(): HTMLElement {
   return section;
 }
 
-function createSection(id: SectionId, title: string): HTMLElement {
-  if (id === "about") {
-    return createAboutSection();
-  }
+function createCartLineItem(line: CartLine): HTMLElement {
+  const item = createElement("li", "cart-item");
+  const info = createElement("div", "cart-item__info");
+  info.append(
+    createElement("h2", "cart-item__title", line.name),
+    createElement(
+      "p",
+      "cart-item__meta",
+      `${formatPrice(line.price)} × ${line.quantity}`,
+    ),
+  );
 
-  if (id === "catalog") {
-    return createCatalogSection();
-  }
+  const lineTotal = createElement(
+    "p",
+    "cart-item__total",
+    formatPrice(line.price * line.quantity),
+  );
 
+  item.append(info, lineTotal);
+
+  return item;
+}
+
+function createCartSection(): {
+  element: HTMLElement;
+  render: (lines: readonly CartLine[]) => void;
+} {
   const section = createElement("section", "section");
-  section.id = id;
-  section.append(createElement("h1", "section__title", title));
+  section.id = "cart";
+  const content = createElement("div", "cart__content");
 
-  return section;
+  function render(lines: readonly CartLine[]): void {
+    if (lines.length === 0) {
+      content.replaceChildren(
+        createElement("p", "cart__empty", "Корзина пуста"),
+      );
+
+      return;
+    }
+
+    const list = createElement("ul", "cart__list");
+
+    for (const line of lines) {
+      list.append(createCartLineItem(line));
+    }
+
+    content.replaceChildren(list);
+  }
+
+  render([]);
+  section.append(createElement("h1", "section__title", "Корзина"), content);
+
+  return { element: section, render };
 }
 
 function mountApp(): void {
@@ -263,9 +328,29 @@ function mountApp(): void {
     return;
   }
 
+  let cartLines: CartLine[] = [];
+  const cartSection = createCartSection();
   const nav = createElement("nav", "menu");
   const buttons = new Map<SectionId, HTMLElement>();
   const sections = new Map<SectionId, HTMLElement>();
+
+  function updateCartNavLabel(): void {
+    const cartButton = buttons.get("cart");
+
+    if (!cartButton) {
+      return;
+    }
+
+    const totalItems = countCartItems(cartLines);
+    cartButton.textContent =
+      totalItems > 0 ? `Корзина (${totalItems})` : "Корзина";
+  }
+
+  function handleAddToCart(product: Product): void {
+    cartLines = addToCart(cartLines, product);
+    cartSection.render(cartLines);
+    updateCartNavLabel();
+  }
 
   function show(id: SectionId): void {
     for (const [sectionId, section] of sections) {
@@ -292,11 +377,18 @@ function mountApp(): void {
     buttons.set(id, button);
     nav.append(button);
 
-    sections.set(id, createSection(id, title));
+    if (id === "about") {
+      sections.set(id, createAboutSection());
+    } else if (id === "catalog") {
+      sections.set(id, createCatalogSection(handleAddToCart));
+    } else {
+      sections.set(id, cartSection.element);
+    }
   }
 
   app.replaceChildren(nav, ...sections.values());
   show("about");
 }
+
 
 mountApp();
