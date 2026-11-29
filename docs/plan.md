@@ -12,24 +12,24 @@
 ## Next (для нового чата)
 
 ```text
-ci/checks
+chore/lint
 ```
 
-GitHub Actions: на push в `main` и на pull request — `npm ci`, `npm run build`, `npm test`. Node.js 22. Спека: [tooling.md](./specs/tooling.md). Карточка: [#6](https://github.com/Bogagree/team-project-2026/issues/6). Коммит: `ci: check install build and test`.
+ESLint и Prettier для TypeScript, скрипты `lint` и `format`. Спека: [tooling.md](./specs/tooling.md). Карточка: [#7](https://github.com/Bogagree/team-project-2026/issues/7). Коммит: `chore: add eslint and prettier`.
 
 ---
 
 ## Шаги
 
-Маркер `[done]` = смержено в `main`.
-Маркер `[ ]` = ещё не смержено.
+Маркер `[done]` ставится в PR этого шага и попадает в `main` вместе с мержем.
+Маркер `[ ]` — PR с этой отметкой ещё не смержен.
 
 ```text
 main
 ├── [done] docs/planning           # Bogagree: эти docs
 ├── [done] docs/board-tasks        # Bogagree: карточки на доске
 ├── [done] feature/scaffold        # Bogagree: Vite vanilla-ts и Jest
-├── [ ] ci/checks                  # Bogagree: GitHub Actions, build и test
+├── [done] ci/checks               # Bogagree: GitHub Actions, build и test
 ├── [ ] chore/lint                 # Bogagree: ESLint и Prettier
 ├── [ ] feature/about              # Bogagree: стартовый раздел «О нас»
 ├── [ ] feature/catalog            # RostN: файл товаров и список
