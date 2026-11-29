@@ -26,7 +26,7 @@ type CartLine = {
 ## `calculateCart`
 
 ```ts
-type PromoStatus = "none" | "applied" | "unknown";
+type PromoStatus = "none" | "applied" | "invalid";
 
 type CartTotals = {
   subtotal: number;
@@ -49,7 +49,7 @@ function calculateCart(
 | --- | --- | --- |
 | пустая строка или пробелы | `none` | 0 |
 | `SALE10` | `applied` | `Math.round(subtotal * 10 / 100)` |
-| любой другой непустой текст | `unknown` | 0 |
+| любой другой непустой текст | `invalid` | 0 |
 
 `total` = `subtotal - discount`. Скидка не больше `subtotal`. Второй вызов с тем же кодом даёт тот же результат и не увеличивает скидку.
 
@@ -65,8 +65,8 @@ function calculateCart(
 | 105×1 | `SALE10` | 105 | 11 | 94 | `applied` |
 | 100×1 | `SALE10` ещё раз отдельным вызовом | 100 | 10 | 90 | `applied` |
 | 100×1 | `  SALE10  ` | 100 | 10 | 90 | `applied` |
-| 100×1 | `sale10` | 100 | 0 | 100 | `unknown` |
-| 100×1 | `OTHER` | 100 | 0 | 100 | `unknown` |
+| 100×1 | `sale10` | 100 | 0 | 100 | `invalid` |
+| 100×1 | `OTHER` | 100 | 0 | 100 | `invalid` |
 
 `105` проверяет округление: 10% = 10.5, `Math.round` даёт 11.
 
@@ -98,7 +98,7 @@ function calculateCart(
 
 Делает `Bogagree`.
 
-`src/cart.test.ts` содержит сценарии таблицы. `npm test` запускает Vitest без `--passWithNoTests`. Сломанное ожидание роняет команду.
+`src/cart.test.ts` содержит сценарии таблицы. `npm test` запускает Jest без `--passWithNoTests`. Сломанное ожидание роняет команду.
 
 Проверка: в выводе есть эти тесты. `npm run build` проходит.
 

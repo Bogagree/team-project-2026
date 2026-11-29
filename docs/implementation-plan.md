@@ -31,6 +31,6 @@
 
 ## Жёсткие ограничения
 
-Делать: TypeScript, Vite, Vitest, данные товаров в репозитории, чистые `filterProducts` и `calculateCart`, разделы на одной странице, CI, GitHub Pages, ветка и PR на задачу, ревью напарника.
+Делать: TypeScript, Vite, Jest, данные товаров в репозитории, чистые `filterProducts` и `calculateCart`, разделы на одной странице, CI, GitHub Pages, ветка и PR на задачу, ревью напарника.
 
 Не делать: сервер, базу, внешний API, оплату, регистрацию, картинки товаров, `localStorage`, библиотеку маршрутов, `innerHTML`, мерж PR сдачи, Submit в RS App от имени агента.

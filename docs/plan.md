@@ -28,7 +28,7 @@ PR `planning` содержит эти документы. После его ме
 main
 ├── [ ] docs/planning              # Bogagree: эти docs
 ├── [ ] docs/board-tasks           # Bogagree: карточки на доске
-├── [ ] feature/scaffold           # Bogagree: Vite vanilla-ts и Vitest
+├── [ ] feature/scaffold           # Bogagree: Vite vanilla-ts и Jest
 ├── [ ] ci/checks                  # Bogagree: GitHub Actions, build и test
 ├── [ ] chore/lint                 # Bogagree: ESLint и Prettier
 ├── [ ] feature/about              # Bogagree: стартовый раздел «О нас»

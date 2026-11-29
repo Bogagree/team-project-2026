@@ -6,9 +6,11 @@
 
 Делает `Bogagree`.
 
-Появляется публично собираемое приложение Vite `vanilla-ts` и Vitest. `node_modules` и `dist` в git не попадают. `package-lock.json` попадает.
+Появляется публично собираемое приложение Vite `vanilla-ts` и Jest. `node_modules` и `dist` в git не попадают. `package-lock.json` попадает.
 
-Скрипт `test` на этом шаге: `vitest run --passWithNoTests`.
+Скрипт `test` на этом шаге: `node --experimental-vm-modules ./node_modules/jest/bin/jest.js --passWithNoTests`.
+
+`jest.config.js`: `testEnvironment` = `node`, `extensionsToTreatAsEsm` = `[".ts"]`, `transform` = `{}`. `moduleNameMapper` снимает суффикс `.js` у относительного импорта, чтобы Jest открыл соседний `.ts`. Пакет `jest`. Vitest, `ts-jest` и `babel-jest` не ставим.
 
 В корневом `README.md` остаётся, что это простой онлайн-магазин к заданию, ссылка на README задания, ссылка на [docs](../README.md) и ссылка на [доску](https://github.com/users/Bogagree/projects/3).
 

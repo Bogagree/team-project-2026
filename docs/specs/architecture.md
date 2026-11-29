@@ -5,13 +5,14 @@
 ## Стек
 
 - Vite, шаблон `vanilla-ts`, TypeScript `strict` ([D-002](../decisions.md))
-- Vitest, команда `npm test`
+- Jest, команда `npm test`. Конфиг — `jest.config.js` в корне
 - Деплой: GitHub Pages, `base` `/team-project-2026/` ([D-009](../decisions.md))
 
 ## Слои
 
 ```text
 index.html
+jest.config.js
 src/
   main.ts              → сборка разделов и события
   style.css
