@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-feature/filters
+feature/add-to-cart
 ```
 
-Поиск, категория, цена, сортировка и сброс. Спека: [catalog.md](./specs/catalog.md). Этот шаг делает RostN. Коммит: `feat: filter and sort the catalog`.
+Добавление товара в корзину и рост количества. Спека: [cart.md](./specs/cart.md). Этот шаг делает RostN. Коммит: `feat: add products to the cart`.
 
 ---
 
@@ -33,7 +33,7 @@ main
 ├── [done] chore/lint              # Bogagree: ESLint и Prettier
 ├── [done] feature/about           # Bogagree: стартовый раздел «О нас»
 ├── [done] feature/catalog         # RostN: файл товаров и список
-├── [ ] feature/filters            # RostN: поиск, категория, цена, сортировка
+├── [done] feature/filters         # RostN: поиск, категория, цена, сортировка
 ├── [ ] feature/add-to-cart        # RostN: «В корзину» и рост количества
 ├── [ ] feature/cart               # Bogagree: количество, удаление, промокод, сумма
 ├── [ ] test/cart-total            # Bogagree: коммит тестов calculateCart
