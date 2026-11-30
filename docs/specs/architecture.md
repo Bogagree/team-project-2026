@@ -21,6 +21,7 @@ src/
   catalog.ts           → filterProducts
   catalog.test.ts      → по желанию шага feature/filters
   cart.ts              → calculateCart и операции строк
+  cart-storage.ts      → чтение и запись строк в localStorage
   cart.test.ts         → обязательный набор шага test/cart-total
 ```
 
@@ -30,17 +31,18 @@ src/
 
 - `types.ts`, `products.ts`, `catalog.ts` и `cart.ts` не импортируют `main.ts` и не читают `document`, `window`, `localStorage`.
 - `filterProducts` не меняет исходный массив. `calculateCart` не меняет строки корзины.
+- `cart-storage.ts` — единственный модуль, который читает и пишет `localStorage`. DOM он не трогает.
 - `main.ts` рисует экран и вызывает эти функции. Сумму на экране не дублировать вторым сложением.
 - Элементы — через `document.createElement`. Текст — через `textContent`. HTML-строку в разметку не подставлять.
 
 ## Поток
 
 ```text
-загрузка → раздел «О нас», корзина пустая
+загрузка → раздел «О нас», строки корзины из localStorage
 «Каталог» → filterProducts(products, query) → карточки
 «В корзину» → одна строка на id, quantity + 1
 «Корзина» → строки, «+» / «−» / «Удалить»
 промокод → calculateCart(lines, code) → сумма, скидка, итог
 «Сбросить» → исходный query каталога
-перезагрузка → снова «О нас» и пустая корзина
+перезагрузка → снова «О нас», строки корзины те же, промокод не применён
 ```
