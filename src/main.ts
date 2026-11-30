@@ -274,6 +274,29 @@ function createCatalogSection(
   return section;
 }
 
+function createIcon(kind: "minus" | "plus" | "remove"): SVGSVGElement {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.classList.add("cart-item__icon");
+
+  const shape = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  const paths = {
+    minus: "M6 12h12",
+    plus: "M12 6v12M6 12h12",
+    remove: "M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13",
+  };
+  shape.setAttribute("d", paths[kind]);
+  shape.setAttribute("fill", "none");
+  shape.setAttribute("stroke", "currentColor");
+  shape.setAttribute("stroke-width", "2");
+  shape.setAttribute("stroke-linecap", "round");
+  shape.setAttribute("stroke-linejoin", "round");
+  svg.append(shape);
+
+  return svg;
+}
+
 function createCartLineItem(
   line: CartLine,
   onIncrease: (id: string) => void,
@@ -281,28 +304,35 @@ function createCartLineItem(
   onRemove: (id: string) => void,
 ): HTMLElement {
   const item = createElement("li", "cart-item");
-  const info = createElement("div", "cart-item__info");
-  info.append(
-    createElement("h2", "cart-item__title", line.name),
-    createElement("p", "cart-item__price", formatPrice(line.price)),
+  const decreaseButton = createElement(
+    "button",
+    "cart-item__button cart-item__button--qty",
   );
-
-  const decreaseButton = createElement("button", "cart-item__button", "−");
   decreaseButton.type = "button";
   decreaseButton.setAttribute("aria-label", "Уменьшить количество");
+  decreaseButton.append(createIcon("minus"));
   decreaseButton.addEventListener("click", () => {
     onDecrease(line.id);
   });
 
-  const increaseButton = createElement("button", "cart-item__button", "+");
+  const increaseButton = createElement(
+    "button",
+    "cart-item__button cart-item__button--qty",
+  );
   increaseButton.type = "button";
   increaseButton.setAttribute("aria-label", "Увеличить количество");
+  increaseButton.append(createIcon("plus"));
   increaseButton.addEventListener("click", () => {
     onIncrease(line.id);
   });
 
-  const removeButton = createElement("button", "cart-item__button", "Удалить");
+  const removeButton = createElement(
+    "button",
+    "cart-item__button cart-item__button--remove",
+  );
   removeButton.type = "button";
+  removeButton.setAttribute("aria-label", "Удалить");
+  removeButton.append(createIcon("remove"));
   removeButton.addEventListener("click", () => {
     onRemove(line.id);
   });
@@ -315,9 +345,17 @@ function createCartLineItem(
     removeButton,
   );
 
+  const priceRow = createElement("div", "cart-item__price-row");
+  priceRow.append(
+    createElement("p", "cart-item__price", formatPrice(line.price)),
+    controls,
+  );
+
+  const info = createElement("div", "cart-item__info");
+  info.append(createElement("h2", "cart-item__title", line.name), priceRow);
+
   item.append(
     info,
-    controls,
     createElement(
       "p",
       "cart-item__total",
