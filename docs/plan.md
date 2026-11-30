@@ -38,7 +38,8 @@ main
 ├── [done] feature/cart            # Bogagree: количество, удаление, промокод, сумма
 ├── [done] test/cart-total         # Bogagree: коммит тестов calculateCart
 ├── [done] feature/about-contributions # Bogagree: вклад по уже смерженным задачам
-└── [done] ci/pages                # Bogagree: GitHub Pages
+├── [done] ci/pages                # Bogagree: GitHub Pages
+└── [done] feature/cart-storage    # Bogagree: строки корзины в localStorage
 
 submission/bogagree                # Bogagree: PR сдачи, не мержить
 submission/rostn                   # RostN: свой PR, агент его не открывает
@@ -59,6 +60,7 @@ submission/rostn                   # RostN: свой PR, агент его не 
 | `test/cart-total`             | Bogagree | [cart.md](./specs/cart.md)                   | сценарии суммы до записи интервью                      |
 | `feature/about-contributions` | Bogagree | [ui.md](./specs/ui.md)                       | текст вклада совпадает с доской                        |
 | `ci/pages`                    | Bogagree | [tooling.md](./specs/tooling.md)             | публичная ссылка                                       |
+| `feature/cart-storage`        | Bogagree | [cart.md](./specs/cart.md)                   | строки корзины переживают перезагрузку                 |
 | `submission/bogagree`         | Bogagree | [submit-checklist.md](./submit-checklist.md) | файл и PR сдачи Дмитрия                                |
 | `submission/rostn`            | RostN    | [submit-checklist.md](./submit-checklist.md) | сдача напарника, вне шагов агента                      |
 
@@ -70,7 +72,7 @@ submission/rostn                   # RostN: свой PR, агент его не 
 
 - Вариант 2 README (своё приложение вместо магазина)
 - Оплата, регистрация, сервер, база, внешний API
-- Картинки товаров и `localStorage`
+- Картинки товаров
 - Библиотека маршрутов и UI-kit
 - Husky и commitlint
 - Мерж `submission/bogagree` и `submission/rostn`

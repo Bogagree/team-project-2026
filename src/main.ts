@@ -9,6 +9,7 @@ import {
   removeFromCart,
   type CartLine,
 } from "./cart";
+import { readStoredCart, writeStoredCart } from "./cart-storage";
 import { filterProducts, type CatalogQuery, type SortOrder } from "./catalog";
 import { PRODUCTS, type Product } from "./products";
 import type { Section, SectionId, TeamMember } from "./types";
@@ -372,7 +373,7 @@ function createCartSection(actions: {
   onRemove: (id: string) => void;
 }): {
   element: HTMLElement;
-  render: (lines: readonly CartLine[]) => void;
+  render: (lines: CartLine[]) => void;
 } {
   const section = createElement("section", "section");
   section.id = "cart";
@@ -429,9 +430,9 @@ function createCartSection(actions: {
   totals.append(subtotalRow, discountRow, totalRow);
 
   let appliedCode = "";
-  let currentLines: readonly CartLine[] = [];
+  let currentLines: CartLine[] = [];
 
-  function render(lines: readonly CartLine[]): void {
+  function render(lines: CartLine[]): void {
     currentLines = lines;
     const cartTotals = calculateCart(lines, appliedCode);
 
@@ -497,10 +498,11 @@ function mountApp(): void {
     return;
   }
 
-  let cartLines: CartLine[] = [];
+  let cartLines: CartLine[] = readStoredCart();
 
   function updateCart(nextLines: CartLine[]): void {
     cartLines = nextLines;
+    writeStoredCart(cartLines);
     cartSection.render(cartLines);
     updateCartNavLabel();
   }
@@ -571,6 +573,8 @@ function mountApp(): void {
   }
 
   app.replaceChildren(nav, ...sections.values());
+  cartSection.render(cartLines);
+  updateCartNavLabel();
   show("about");
 }
 

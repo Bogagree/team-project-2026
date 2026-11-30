@@ -8,7 +8,7 @@ export type CartLine = {
 };
 
 export function addToCart(
-  lines: readonly CartLine[],
+  lines: CartLine[],
   product: Product,
 ): CartLine[] {
   const existing = lines.find((line) => line.id === product.id);
@@ -30,12 +30,12 @@ export function addToCart(
   );
 }
 
-export function countCartItems(lines: readonly CartLine[]): number {
+export function countCartItems(lines: CartLine[]): number {
   return lines.reduce((sum, line) => sum + line.quantity, 0);
 }
 
 export function increaseQuantity(
-  lines: readonly CartLine[],
+  lines: CartLine[],
   id: string,
 ): CartLine[] {
   return lines.map((line) =>
@@ -44,7 +44,7 @@ export function increaseQuantity(
 }
 
 export function decreaseQuantity(
-  lines: readonly CartLine[],
+  lines: CartLine[],
   id: string,
 ): CartLine[] {
   const current = lines.find((line) => line.id === id);
@@ -59,7 +59,7 @@ export function decreaseQuantity(
 }
 
 export function removeFromCart(
-  lines: readonly CartLine[],
+  lines: CartLine[],
   id: string,
 ): CartLine[] {
   return lines.filter((line) => line.id !== id);
@@ -75,7 +75,7 @@ export type CartTotals = {
 };
 
 export function calculateCart(
-  lines: readonly CartLine[],
+  lines: CartLine[],
   promoCode: string,
 ): CartTotals {
   const subtotal = lines.reduce((sum, line) => {
