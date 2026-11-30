@@ -8,7 +8,7 @@
 
 Появляется публично собираемое приложение Vite `vanilla-ts` и Jest. `node_modules` и `dist` в git не попадают. `package-lock.json` попадает.
 
-Скрипт `test` на этом шаге: `node --experimental-vm-modules ./node_modules/jest/bin/jest.js --passWithNoTests`.
+Скрипт `test` на этом шаге: `node --experimental-vm-modules ./node_modules/jest/bin/jest.js --passWithNoTests`. С шага `test/cart-total` флага `--passWithNoTests` в `npm test` нет.
 
 `jest.config.js`: `testEnvironment` = `node`, `extensionsToTreatAsEsm` = `[".ts"]`, `transform` = `{}`. `moduleNameMapper` снимает суффикс `.js` у относительного импорта, чтобы Jest открыл соседний `.ts`. Пакет `jest`. Типы глобальных `describe`, `it` и `expect` даёт `@types/jest`; в `tsconfig.json` в `types` рядом с `vite/client` указан `jest`. Своего `src/jest.d.ts` нет. Vitest, `ts-jest` и `babel-jest` не ставим.
 
