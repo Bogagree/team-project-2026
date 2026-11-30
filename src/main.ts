@@ -1,6 +1,14 @@
 import "./style.css";
 
-import { addToCart, countCartItems, type CartLine } from "./cart";
+import {
+  addToCart,
+  calculateCart,
+  countCartItems,
+  decreaseQuantity,
+  increaseQuantity,
+  removeFromCart,
+  type CartLine,
+} from "./cart";
 import { filterProducts, type CatalogQuery, type SortOrder } from "./catalog";
 import { PRODUCTS, type Product } from "./products";
 import type { Section, SectionId, TeamMember } from "./types";
@@ -130,7 +138,6 @@ function createProductCard(
 
   return card;
 }
-
 
 function createField(
   labelText: string,
@@ -266,57 +273,180 @@ function createCatalogSection(
   return section;
 }
 
-function createCartLineItem(line: CartLine): HTMLElement {
+function createCartLineItem(
+  line: CartLine,
+  onIncrease: (id: string) => void,
+  onDecrease: (id: string) => void,
+  onRemove: (id: string) => void,
+): HTMLElement {
   const item = createElement("li", "cart-item");
   const info = createElement("div", "cart-item__info");
   info.append(
     createElement("h2", "cart-item__title", line.name),
+    createElement("p", "cart-item__price", formatPrice(line.price)),
+  );
+
+  const decreaseButton = createElement("button", "cart-item__button", "−");
+  decreaseButton.type = "button";
+  decreaseButton.setAttribute("aria-label", "Уменьшить количество");
+  decreaseButton.addEventListener("click", () => {
+    onDecrease(line.id);
+  });
+
+  const increaseButton = createElement("button", "cart-item__button", "+");
+  increaseButton.type = "button";
+  increaseButton.setAttribute("aria-label", "Увеличить количество");
+  increaseButton.addEventListener("click", () => {
+    onIncrease(line.id);
+  });
+
+  const removeButton = createElement("button", "cart-item__button", "Удалить");
+  removeButton.type = "button";
+  removeButton.addEventListener("click", () => {
+    onRemove(line.id);
+  });
+
+  const controls = createElement("div", "cart-item__controls");
+  controls.append(
+    decreaseButton,
+    createElement("span", "cart-item__quantity", String(line.quantity)),
+    increaseButton,
+    removeButton,
+  );
+
+  item.append(
+    info,
+    controls,
     createElement(
       "p",
-      "cart-item__meta",
-      `${formatPrice(line.price)} × ${line.quantity}`,
+      "cart-item__total",
+      formatPrice(line.price * line.quantity),
     ),
   );
-
-  const lineTotal = createElement(
-    "p",
-    "cart-item__total",
-    formatPrice(line.price * line.quantity),
-  );
-
-  item.append(info, lineTotal);
 
   return item;
 }
 
-function createCartSection(): {
+function createCartSection(actions: {
+  onIncrease: (id: string) => void;
+  onDecrease: (id: string) => void;
+  onRemove: (id: string) => void;
+}): {
   element: HTMLElement;
   render: (lines: readonly CartLine[]) => void;
 } {
   const section = createElement("section", "section");
   section.id = "cart";
   const content = createElement("div", "cart__content");
+  const promoForm = createElement("form", "cart-promo");
+  const promoLabel = createElement("label", "cart-promo__field");
+  const promoInput = createElement("input", "cart-promo__input");
+  promoInput.type = "text";
+  promoLabel.append(
+    createElement("span", "cart-promo__label", "Промокод"),
+    promoInput,
+  );
+
+  const applyButton = createElement(
+    "button",
+    "cart-promo__button",
+    "Применить",
+  );
+  applyButton.type = "submit";
+  promoForm.append(promoLabel, applyButton);
+
+  const promoStatus = createElement("p", "cart-promo__status");
+  promoStatus.hidden = true;
+
+  const subtotalValue = createElement(
+    "span",
+    "cart-totals__value",
+    formatPrice(0),
+  );
+  const discountValue = createElement(
+    "span",
+    "cart-totals__value",
+    formatPrice(0),
+  );
+  const totalValue = createElement(
+    "span",
+    "cart-totals__value",
+    formatPrice(0),
+  );
+
+  const subtotalRow = createElement("p", "cart-totals__row");
+  subtotalRow.append(createElement("span", undefined, "Сумма"), subtotalValue);
+
+  const discountRow = createElement("p", "cart-totals__row");
+  discountRow.append(createElement("span", undefined, "Скидка"), discountValue);
+
+  const totalRow = createElement(
+    "p",
+    "cart-totals__row cart-totals__row--total",
+  );
+  totalRow.append(createElement("span", undefined, "Итого"), totalValue);
+
+  const totals = createElement("div", "cart-totals");
+  totals.append(subtotalRow, discountRow, totalRow);
+
+  let appliedCode = "";
+  let currentLines: readonly CartLine[] = [];
 
   function render(lines: readonly CartLine[]): void {
+    currentLines = lines;
+    const cartTotals = calculateCart(lines, appliedCode);
+
     if (lines.length === 0) {
       content.replaceChildren(
         createElement("p", "cart__empty", "Корзина пуста"),
       );
+    } else {
+      const list = createElement("ul", "cart__list");
 
-      return;
+      for (const line of lines) {
+        list.append(
+          createCartLineItem(
+            line,
+            actions.onIncrease,
+            actions.onDecrease,
+            actions.onRemove,
+          ),
+        );
+      }
+
+      content.replaceChildren(list);
     }
 
-    const list = createElement("ul", "cart__list");
+    subtotalValue.textContent = formatPrice(cartTotals.subtotal);
+    discountValue.textContent = formatPrice(cartTotals.discount);
+    totalValue.textContent = formatPrice(cartTotals.total);
 
-    for (const line of lines) {
-      list.append(createCartLineItem(line));
+    if (cartTotals.promo === "applied") {
+      promoStatus.hidden = false;
+      promoStatus.textContent = "Скидка 10%";
+    } else if (cartTotals.promo === "invalid") {
+      promoStatus.hidden = false;
+      promoStatus.textContent = "Промокод не найден";
+    } else {
+      promoStatus.hidden = true;
+      promoStatus.textContent = "";
     }
-
-    content.replaceChildren(list);
   }
 
+  promoForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    appliedCode = promoInput.value;
+    render(currentLines);
+  });
+
   render([]);
-  section.append(createElement("h1", "section__title", "Корзина"), content);
+  section.append(
+    createElement("h1", "section__title", "Корзина"),
+    content,
+    promoForm,
+    promoStatus,
+    totals,
+  );
 
   return { element: section, render };
 }
@@ -329,7 +459,24 @@ function mountApp(): void {
   }
 
   let cartLines: CartLine[] = [];
-  const cartSection = createCartSection();
+
+  function updateCart(nextLines: CartLine[]): void {
+    cartLines = nextLines;
+    cartSection.render(cartLines);
+    updateCartNavLabel();
+  }
+
+  const cartSection = createCartSection({
+    onIncrease(id) {
+      updateCart(increaseQuantity(cartLines, id));
+    },
+    onDecrease(id) {
+      updateCart(decreaseQuantity(cartLines, id));
+    },
+    onRemove(id) {
+      updateCart(removeFromCart(cartLines, id));
+    },
+  });
   const nav = createElement("nav", "menu");
   const buttons = new Map<SectionId, HTMLElement>();
   const sections = new Map<SectionId, HTMLElement>();
@@ -347,9 +494,7 @@ function mountApp(): void {
   }
 
   function handleAddToCart(product: Product): void {
-    cartLines = addToCart(cartLines, product);
-    cartSection.render(cartLines);
-    updateCartNavLabel();
+    updateCart(addToCart(cartLines, product));
   }
 
   function show(id: SectionId): void {
@@ -389,6 +534,5 @@ function mountApp(): void {
   app.replaceChildren(nav, ...sections.values());
   show("about");
 }
-
 
 mountApp();
