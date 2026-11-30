@@ -10,7 +10,7 @@
 
 Скрипт `test` на этом шаге: `node --experimental-vm-modules ./node_modules/jest/bin/jest.js --passWithNoTests`.
 
-`jest.config.js`: `testEnvironment` = `node`, `extensionsToTreatAsEsm` = `[".ts"]`, `transform` = `{}`. `moduleNameMapper` снимает суффикс `.js` у относительного импорта, чтобы Jest открыл соседний `.ts`. Пакет `jest`. Vitest, `ts-jest` и `babel-jest` не ставим.
+`jest.config.js`: `testEnvironment` = `node`, `extensionsToTreatAsEsm` = `[".ts"]`, `transform` = `{}`. `moduleNameMapper` снимает суффикс `.js` у относительного импорта, чтобы Jest открыл соседний `.ts`. Пакет `jest`. Типы глобальных `describe`, `it` и `expect` даёт `@types/jest`; в `tsconfig.json` в `types` рядом с `vite/client` указан `jest`. Своего `src/jest.d.ts` нет. Vitest, `ts-jest` и `babel-jest` не ставим.
 
 В корневом `README.md` остаётся, что это простой онлайн-магазин к заданию, ссылка на README задания, ссылка на [docs](../README.md) и ссылка на [доску](https://github.com/users/Bogagree/projects/3).
 
