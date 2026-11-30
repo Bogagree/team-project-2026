@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-test/cart-total
+feature/about-contributions
 ```
 
-Сценарии суммы `calculateCart` до записи интервью. Спека: [cart.md](./specs/cart.md). Этот шаг делает Bogagree. Коммит: `test: add cart total tests`.
+Текст вклада на «О нас» по уже смерженным задачам. Спека: [ui.md](./specs/ui.md). Этот шаг делает Bogagree. Коммит: `feat: update team contributions`.
 
 ---
 
@@ -36,7 +36,7 @@ main
 ├── [done] feature/filters         # RostN: поиск, категория, цена, сортировка
 ├── [done] feature/add-to-cart     # RostN: «В корзину» и рост количества
 ├── [done] feature/cart            # Bogagree: количество, удаление, промокод, сумма
-├── [ ] test/cart-total            # Bogagree: коммит тестов calculateCart
+├── [done] test/cart-total         # Bogagree: коммит тестов calculateCart
 ├── [ ] feature/about-contributions # Bogagree: вклад по уже смерженным задачам
 └── [ ] ci/pages                   # Bogagree: GitHub Pages
 

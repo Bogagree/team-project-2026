@@ -38,7 +38,7 @@
 
 - Шаблон `npm create vite@latest -- --template vanilla-ts`. Страницу собирает Vite.
 - Тесты — Jest, не Vitest. Гайд магазина показывает Vitest; для этого репозитория этот пункт гайда не применяется.
-- `npm test` на каркасе: `node --experimental-vm-modules ./node_modules/jest/bin/jest.js --passWithNoTests`. После шага тестов корзины флаг `--passWithNoTests` убирается.
+- `npm test`: `node --experimental-vm-modules ./node_modules/jest/bin/jest.js`. На каркасе был флаг `--passWithNoTests`. С шага `test/cart-total` его нет: пустой прогон тестов уже не считается успехом.
 - Конфиг `jest.config.js`: среда `node`, `extensionsToTreatAsEsm` = `[".ts"]`, `transform` = `{}`. TypeScript в тестах исполняет Node. `ts-jest` и `babel-jest` не подключаем.
 - Глобальные `describe`, `it` и `expect` типизирует `@types/jest`. В `compilerOptions.types` указаны `vite/client` и `jest`. Отдельного `src/jest.d.ts` нет.
 - Своего сервера, внешней базы и внешнего API нет. Товары лежат в файле проекта.
