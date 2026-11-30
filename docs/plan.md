@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-ci/pages
+submission/bogagree
 ```
 
-Публикация на GitHub Pages. Спека: [tooling.md](./specs/tooling.md). Этот шаг делает Bogagree. Коммит: `ci: deploy the app to github pages`.
+Файл и PR сдачи Дмитрия. Спека: [submit-checklist.md](./submit-checklist.md). Этот шаг делает Bogagree. PR не мержить.
 
 ---
 
@@ -38,7 +38,7 @@ main
 ├── [done] feature/cart            # Bogagree: количество, удаление, промокод, сумма
 ├── [done] test/cart-total         # Bogagree: коммит тестов calculateCart
 ├── [done] feature/about-contributions # Bogagree: вклад по уже смерженным задачам
-└── [ ] ci/pages                   # Bogagree: GitHub Pages
+└── [done] ci/pages                # Bogagree: GitHub Pages
 
 submission/bogagree                # Bogagree: PR сдачи, не мержить
 submission/rostn                   # RostN: свой PR, агент его не открывает
