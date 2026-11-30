@@ -345,23 +345,23 @@ function createCartLineItem(
     removeButton,
   );
 
-  const priceRow = createElement("div", "cart-item__price-row");
-  priceRow.append(
+  const info = createElement("div", "cart-item__info");
+  info.append(
+    createElement("h2", "cart-item__title", line.name),
     createElement("p", "cart-item__price", formatPrice(line.price)),
-    controls,
   );
 
-  const info = createElement("div", "cart-item__info");
-  info.append(createElement("h2", "cart-item__title", line.name), priceRow);
-
-  item.append(
-    info,
+  const side = createElement("div", "cart-item__side");
+  side.append(
+    controls,
     createElement(
       "p",
       "cart-item__total",
       formatPrice(line.price * line.quantity),
     ),
   );
+
+  item.append(info, side);
 
   return item;
 }
