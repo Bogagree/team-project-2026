@@ -220,10 +220,11 @@ body {
   min-width: 0;
 }
 
-.cart-item__price-row {
+.cart-item__side {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  flex: 0 0 auto;
+  gap: 0.75rem;
 }
 
 .cart-item__title {
