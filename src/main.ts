@@ -17,7 +17,8 @@ const TEAM: TeamMember[] = [
   {
     name: "Дмитрий",
     github: "Bogagree",
-    contribution: "страница «О нас», корзина, сумма, промокод и тесты",
+    contribution:
+      "«О нас», удаление и количество в корзине, сумма, промокод, тесты",
   },
   {
     name: "Rostislav",
@@ -75,7 +76,7 @@ function parsePriceBoundary(raw: string): number | null {
 function createMemberItem(member: TeamMember): HTMLElement {
   const item = createElement("li", "team__item");
   const link = createElement("a", "team__link", member.github);
-  link.href = `https://github.com{member.github}`;
+  link.href = `https://github.com/${member.github}`;
   item.append(`${member.name}, GitHub `, link, ` — ${member.contribution}`);
 
   return item;

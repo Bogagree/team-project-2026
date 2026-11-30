@@ -12,10 +12,10 @@
 ## Next (для нового чата)
 
 ```text
-feature/about-contributions
+ci/pages
 ```
 
-Текст вклада на «О нас» по уже смерженным задачам. Спека: [ui.md](./specs/ui.md). Этот шаг делает Bogagree. Коммит: `feat: update team contributions`.
+Публикация на GitHub Pages. Спека: [tooling.md](./specs/tooling.md). Этот шаг делает Bogagree. Коммит: `ci: deploy the app to github pages`.
 
 ---
 
@@ -37,7 +37,7 @@ main
 ├── [done] feature/add-to-cart     # RostN: «В корзину» и рост количества
 ├── [done] feature/cart            # Bogagree: количество, удаление, промокод, сумма
 ├── [done] test/cart-total         # Bogagree: коммит тестов calculateCart
-├── [ ] feature/about-contributions # Bogagree: вклад по уже смерженным задачам
+├── [done] feature/about-contributions # Bogagree: вклад по уже смерженным задачам
 └── [ ] ci/pages                   # Bogagree: GitHub Pages
 
 submission/bogagree                # Bogagree: PR сдачи, не мержить
