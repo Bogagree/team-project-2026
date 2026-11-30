@@ -15,7 +15,7 @@
 submission/bogagree
 ```
 
-Файл и PR сдачи Дмитрия. Спека: [submit-checklist.md](./submit-checklist.md). Этот шаг делает Bogagree. PR не мержить.
+Файл и PR сдачи Дмитрия открыты. Спека: [submit-checklist.md](./submit-checklist.md). Этот шаг делает Bogagree. PR не мержить. Публичной ссылки на запись в репозитории нет: её нужно вставить в `submissions/Bogagree.md` и в описание PR до Submit.
 
 ---
 
